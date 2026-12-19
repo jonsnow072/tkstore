@@ -1,0 +1,6 @@
+{
+  "name": "Mian Subhan Garments",
+  "description": "Mobile-first 3D menswear clothing store featuring tailored band-collar waistcoats and double-breasted coats on an interactive curved studio rail. Cash on Delivery across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
