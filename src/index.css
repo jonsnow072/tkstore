@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-studio-bg: #f6f4ef;
+  --color-studio-wall: #faf9f6;
+  --color-studio-border: #e5e0d8;
+  --color-studio-ink: #171614;
+  --color-studio-muted: #6c675f;
+  --color-studio-sale: #8b3328;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-studio-bg);
+  }
+}
+
+/* Studio gallery wall spotlight gradient */
+.studio-spotlight {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 34%, #ffffff 0%, #fcfbf8 42%, #f3f0e9 78%, #eae5dc 100%);
+}
+
+/* Subtle polished studio floor plane below the rail */
+.studio-floor {
+  background:
+    linear-gradient(180deg, rgba(234, 229, 220, 0) 0%, rgba(226, 220, 210, 0.55) 48%, #f6f4ef 100%);
+}
+
+/* Garment cutout blend so pure-white studio photo backgrounds vanish into the wall */
+.garment-blend {
+  mix-blend-mode: multiply;
+  filter: brightness(1.015) contrast(1.03);
+}
+
+/* Gentle hanging pendulum sway for garments suspended on the 3D rail */
+@keyframes garment-sway {
+  0%, 100% {
+    transform: rotate(-0.85deg);
+  }
+  50% {
+    transform: rotate(0.85deg);
+  }
+}
+
+.animate-garment-sway {
+  transform-origin: 50% 2%;
+  animation: garment-sway 5.8s ease-in-out infinite;
+}
+
+/* Subtle drawer & modal entrances (compositor-only) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-rise {
+  animation: modal-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hide scrollbars on horizontal thumbnail strips while keeping smooth scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft edge feathering so cropped garment image bounds never appear sharp in 3D rotation */
+.garment-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 4%,
+    black 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 4%,
+    black 97%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-garment-sway,
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .animate-modal-rise {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
